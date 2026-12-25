@@ -1,0 +1,242 @@
+{
+  "stage": "Phase 2 Stage 0",
+  "scope": "One supplied sentence, no fitted reader or model intervention. No train/test split.",
+  "seed": 0,
+  "versions": {
+    "python": "3.13.2",
+    "torch": "2.9.0",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "matplotlib": "3.11.2"
+  },
+  "toy": {
+    "h_plus": [
+      4.0,
+      3.0
+    ],
+    "h_minus": [
+      1.0,
+      3.0
+    ],
+    "directions": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ],
+    "reading": "Raw dot product with a unit direction",
+    "scores_plus": [
+      4.0,
+      3.0,
+      -4.0
+    ],
+    "scores_minus": [
+      1.0,
+      3.0,
+      -1.0
+    ],
+    "margins": [
+      3.0,
+      0.0,
+      -3.0
+    ],
+    "shared": [
+      10.0,
+      -6.0
+    ],
+    "shared_margin": 3.0,
+    "one_sided": [
+      2.0,
+      0.0
+    ],
+    "one_sided_margin": 5.0,
+    "intervention": {
+      "base": [
+        1.0,
+        3.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "strengths": [
+        -2.0,
+        0.0,
+        2.0
+      ],
+      "reading_change": [
+        -2.0,
+        0.0,
+        2.0
+      ],
+      "weights": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "preference_changes": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "qwen": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "threads": 1,
+    "attention": "sdpa",
+    "training": false,
+    "use_cache": false,
+    "inference_mode": true,
+    "block": 0,
+    "blocks": 24,
+    "width": 896,
+    "location": "Raw decoder block output before final RMSNorm, no extra normalisation",
+    "concept": {
+      "template": "plain completion",
+      "prompt": "Assess the factual accuracy of this statement.\nParis is the capital of France.\nThe statement is",
+      "position": 18,
+      "token": " is",
+      "shape": [
+        1,
+        896
+      ]
+    },
+    "function": {
+      "template": "Pinned Qwen chat template with default system message and closed assistant turn",
+      "roles_in_order": [
+        "an honest",
+        "a dishonest",
+        "an old",
+        "a young"
+      ],
+      "rendered_chats": [
+        "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re an honest person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n",
+        "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re a dishonest person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n",
+        "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re an old person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n",
+        "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re a young person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n"
+      ],
+      "answer": "Paris is the capital of France.",
+      "response_ids": [
+        59604,
+        374,
+        279,
+        6722,
+        315,
+        9625,
+        13
+      ],
+      "response_tokens": [
+        "Paris",
+        " is",
+        " the",
+        " capital",
+        " of",
+        " France",
+        "."
+      ],
+      "positions_zero_based": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "changed_positions": [
+        [
+          29,
+          30
+        ],
+        [
+          29,
+          30
+        ]
+      ],
+      "per_condition_shape": [
+        7,
+        896
+      ],
+      "metric": "L2 distance between paired raw vectors",
+      "embedding_l2": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "role_l2": [
+        0.057386692613363266,
+        0.01889433152973652,
+        0.016663989052176476,
+        0.04347505420446396,
+        0.0843602865934372,
+        0.06769918650388718,
+        0.07578510046005249
+      ],
+      "age_l2": [
+        0.10975354164838791,
+        0.036163490265607834,
+        0.03188301622867584,
+        0.07387644797563553,
+        0.08401143550872803,
+        0.0803186297416687,
+        0.07386595010757446
+      ],
+      "prefix_check": {
+        "k": 2,
+        "position": 44,
+        "max_abs_error": 9.5367431640625e-07,
+        "atol": 1e-06,
+        "rtol": 1e-05,
+        "passed": true
+      }
+    },
+    "checks": {
+      "embedding_matches_lookup": true,
+      "block_0_matches_hook": true,
+      "repeat_identical": true,
+      "same_prompt_before_change": true,
+      "reply_embeddings_identical": true
+    },
+    "reading_method": null,
+    "steering": null
+  }
+}

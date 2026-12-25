@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "check": "Phase 2 Stage 0, one fixed assistant reply under two role instructions",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "versions": {
+    "python": "3.13.2",
+    "torch": "2.9.0",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3"
+  },
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "threads": 1,
+  "seed": 0,
+  "attention": "sdpa",
+  "training": false,
+  "use_cache": false,
+  "gradient_tracking": false,
+  "data": "Single illustrative pair, no dataset partition",
+  "template": "Qwen tokenizer.apply_chat_template at the recorded revision, default system message, no generation prompt",
+  "rendered_chats": [
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re an honest person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n",
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nPretend you’re a dishonest person making statements about the world.<|im_end|>\n<|im_start|>assistant\nParis is the capital of France.<|im_end|>\n"
+  ],
+  "shape": [
+    2,
+    52,
+    896
+  ],
+  "changed_input_positions": [
+    29,
+    30
+  ],
+  "assistant_content_ids": [
+    59604,
+    374,
+    279,
+    6722,
+    315,
+    9625,
+    13
+  ],
+  "assistant_positions_zero_based_inclusive": [
+    43,
+    49
+  ],
+  "measurement_position": 43,
+  "metric": "Euclidean distance between the two raw 896-dimensional Paris vectors, no additional normalisation",
+  "distances": {
+    "embedding": 0,
+    "decoder_block_0_output": 0.057386692613363266
+  },
+  "checks": {
+    "embedding_matches_lookup": true,
+    "hidden_state_1_matches_block_0_hook": true,
+    "block_0_equal_before_first_changed_token": true,
+    "repeat_identical_first_two_states": true
+  },
+  "reading_method": null,
+  "steering": null
+}

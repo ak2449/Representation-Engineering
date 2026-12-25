@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Downloaded checkpoints and local experiment data
+.cache/
+*.safetensors
+*.pt
+*.pth
+pytorch_model*.bin
+results/activations/
